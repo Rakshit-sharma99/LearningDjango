@@ -1,5 +1,5 @@
 from django.http import HttpResponse
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 
 
 # ==========================================
@@ -580,7 +580,17 @@ def delete_session(request):
     request.session.pop('email', None)
     return HttpResponse("<h2>Session data deleted</h2><a href='/session/get/'>Get session</a>")
 
+def dashbopard(request):    
+    if 'username' in request.session:
+        return redirect('login')
+    username = request.session.get('username')
+    email = request.session.get('email')
+    return render(request, 'dashboard.html', {'username': username, 'email': email})
 
+
+def logout(request):
+    request.session.flush()  # Clear all session data
+    return redirect('login')
 # Last Page Cookie Views
 
 
@@ -628,4 +638,119 @@ def simpleform(request):
 #         name =request.POST.get('name')
 #         return HttpResponse(f"<h2>Hello, {name}!</h2>")
 #     else:
+#A library maintains a book catalogue , create a book model with isbn (unique), title , author category ,price,\
+#  and isavailable . Dont add boko by orm ,that i ll do , Display books ordered by title show total book conut using count (), calculate average price using avg m and provdide a view to update availablity ,Register the model in Django admin with list_diplay and search feilds 
         
+
+from django.contrib.auth.forms import UserCreationForm
+from .forms import CustomerForm
+def register(request):
+    if request.method == 'POST':
+        user_form = UserCreationForm(request.POST)
+        customer_form = CustomerForm(request.POST)
+        if user_form.is_valid() and customer_form.is_valid():
+            user = user_form.save()
+            customer = customer_form.save(commit=False)
+            customer.user = user
+            customer.save()
+            return HttpResponse("<h2>Registration successful!</h2>")
+    else:
+        user_form = UserCreationForm()
+        customer_form = CustomerForm()
+    return render(request, 'register.html', {'user_form': user_form, 'customer_form': customer_form})
+
+
+def tempform(request):
+    if(request.method == 'POST'):
+        name = request.POST.get('name')
+        email = request.POST.get('email')
+        if name and email:
+         return HttpResponse(f"<h2>Hello, {name}! Your email is {email}.</h2>")
+    return render(request, 'Forms.html')
+
+from. forms import inputForm
+def form1 (request):
+    if request.method == 'POST':
+        form = inputForm(request.POST)
+        if form.is_valid():
+            name = form.cleaned_data['name']
+            email = form.cleaned_data['email']
+            password = form.cleaned_data['password']
+            return HttpResponse(f"<h2>Name: {name}, Email: {email}, Password: {password}</h2>")
+    else:
+        form = inputForm()
+    return render(request, 'form1.html', {'form': form})           
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+from django.shortcuts import render
+from django.http import HttpResponse
+from django.db.models import Avg
+from .models import Book
+
+def displaybooks(request):
+    books = Book.objects.all().order_by('title')
+    return render(request, 'display.html', {'books': books})
+
+
+def countbook(request):
+    countbooks = Book.objects.count()
+    return render(request, 'count.html', {'total': countbooks})
+
+
+def avg(request):
+    average_price = Book.objects.aggregate(Avg('price'))['price__avg']
+    return render(request, 'avg_pr.html', {'avg_pr': average_price})
+
+def update(request):
+    if request.method == 'POST':
+        isbn = request.POST.get('isbn')
+        try:
+            book = Book.objects.get(isbn=isbn)
+        except (Book.DoesNotExist, ValueError):
+            return HttpResponse("Book not found")
+
+        book.isavailable = request.POST.get('isavailable') == 'True'
+        book.save()
+
+        return HttpResponse("Availability Updated")
+    return render(request, 'update.html')
+
+
+def userpfp( request , username):
+    return HttpResponse(f"Hello,{username}")

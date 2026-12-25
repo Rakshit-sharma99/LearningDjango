@@ -1,0 +1,13 @@
+<body>
+    <h1>Register</h1>
+    <form method="post">
+        {% csrf_token %}
+        <h2>User Information</h2>
+        {{ user_form.as_p }}
+        {{ customer_form.as_p }}
+        <button type="submit">Register</button>
+    </form>
+    <p>
+        Already have an account? <a href="{% url 'login' %}">Login here</a>.
+    </p>
+</body>

@@ -53,7 +53,7 @@ urlpatterns = [
 
 
 
-
+    path('tempform/',views.tempform),
     path('students/',views.student_result),
     path('stdetails/<int:rno>/',views.stdeatils),
     path('student/', views.student),
@@ -79,7 +79,32 @@ urlpatterns = [
     path('cookieview3/', views.cookieview3, name='cookieview3'),
     path('lastvisitedpage/', views.lastvisitedpage, name='lastvisitedpage'),
     path('simpleform/', views.simpleform, name='simpleform'),
-    path('/setsession/', views.set_session, name='set_session'),
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    path('books/', views.displaybooks ),
+    path('books/count/', views.countbook ),
+    path('books/avg/', views.avg ),
+    path('books/update/', views.update),
+
+    re_path(r'^user/(?P<username>[a-zA-Z]*)/$',views.userpfp),
 ]
 
 
+         

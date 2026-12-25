@@ -1,0 +1,14 @@
+<h2>Update Book Availability</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    ISBN: <input type="text" name="isbn">
+
+    <select name="isavailable">
+        <option value="True">True</option>
+        <option value="False">False</option>
+    </select>
+
+    <button type="submit">Submit</button>
+</form>
